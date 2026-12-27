@@ -1,0 +1,22 @@
+---
+import { siteConfig } from "@/content/site.config";
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/sections/Hero.astro";
+import About from "@/components/sections/About.astro";
+import ProductGrid from "@/components/sections/ProductGrid.astro";
+import FeaturedMenu from "@/components/sections/FeaturedMenu.astro";
+import Gallery from "@/components/sections/Gallery.astro";
+import LocationHours from "@/components/sections/LocationHours.astro";
+import Contact from "@/components/sections/Contact.astro";
+---
+
+<Layout main>
+  <main>
+    <Hero />
+    <About />
+    {siteConfig.plan === "negocio" ? <FeaturedMenu /> : <ProductGrid />}
+    <Gallery />
+    <LocationHours />
+    <Contact />
+  </main>
+</Layout>

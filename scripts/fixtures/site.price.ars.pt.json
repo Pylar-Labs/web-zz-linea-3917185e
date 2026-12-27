@@ -1,0 +1,50 @@
+{
+  "language": "pt",
+  "name": "Cozinha Aurora",
+  "tagline": "Comida simples, feita todo dia",
+  "description": "Restaurante fictício com pratos na brasa e sobremesas caseiras em um salão tranquilo.",
+  "hero": {
+    "headline": "Comida simples, feita todo dia",
+    "subheadline": "Pratos na brasa, sobremesas caseiras e um cardápio que muda com a estação.",
+    "ctaPrimary": {
+      "label": "Ver o cardápio",
+      "href": "#menu"
+    }
+  },
+  "about": {
+    "title": "Nossa cozinha",
+    "body": "Cozinhamos com ingredientes locais e preparamos tudo na nossa cozinha no mesmo dia."
+  },
+  "contact": {
+    "whatsapp": "5491112345678",
+    "email": "ola@cozinhaaurora.example"
+  },
+  "menu": {
+    "currency": "ARS",
+    "categories": [
+      {
+        "name": "Preços",
+        "dishes": [
+          {
+            "id": "p1",
+            "name": "Prato de preço mínimo",
+            "description": "Prato de exemplo para verificar o formato do preço.",
+            "price": 0.01
+          },
+          {
+            "id": "p2",
+            "name": "Prato de preço típico",
+            "description": "Prato de exemplo para verificar o formato do preço.",
+            "price": 1800.5
+          },
+          {
+            "id": "p3",
+            "name": "Prato de preço máximo",
+            "description": "Prato de exemplo para verificar o formato do preço.",
+            "price": 99999999.99
+          }
+        ]
+      }
+    ]
+  }
+}

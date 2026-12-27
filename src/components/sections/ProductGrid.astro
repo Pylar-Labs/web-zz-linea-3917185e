@@ -1,0 +1,65 @@
+---
+import { siteConfig } from "@/content/site.config";
+import { cn } from "@/lib/utils";
+import DishCard from "@/components/sections/DishCard.astro";
+import { categoryAnchor } from "@/content/site.schema";
+
+// `page`: es la página /menu/ (spec 007), donde el título del menú es el h1 y las categorías y los platos bajan a h2 y h3.
+interface Props {
+  page?: boolean;
+}
+const { page = false } = Astro.props;
+const { menu, ui } = siteConfig;
+const Title = page ? "h1" : "h2";
+const CategoryTitle = page ? "h2" : "h3";
+// Defensa de RF-5: una categoría sin platos no se pinta ni aparece en la barra.
+const categories = menu.categories.filter((c) => c.dishes.length > 0);
+const showBar = categories.length >= 2;
+const sectionMargin = showBar
+  ? "scroll-mt-[calc(var(--header-h)+var(--menu-bar-h)+1rem)]"
+  : "scroll-mt-[calc(var(--header-h)+1rem)]";
+---
+
+<section id="menu" class="scroll-mt-[var(--header-h)] bg-background pt-16 pb-24 md:py-24">
+  <div class="container mx-auto max-w-6xl px-4">
+    <div class="mb-8 text-center">
+      <Title class="text-3xl md:text-4xl font-bold tracking-tight text-foreground break-words">{siteConfig.sections.menu.title}</Title>
+      {siteConfig.sections.menu.subtitle && (
+        <p class="mt-4 text-lg text-muted-foreground break-words">{siteConfig.sections.menu.subtitle}</p>
+      )}
+    </div>
+
+    {showBar && (
+      <nav
+        aria-label={ui.aria.menuCategories}
+        class="sticky top-[var(--header-h)] z-30 -mx-4 mb-8 h-[var(--menu-bar-h)] border-b border-border bg-background px-4"
+      >
+        <ul class="menu-bar-scroll flex h-full items-center gap-2 -ml-1 overflow-x-auto overscroll-x-contain pl-1 pr-8">
+          {categories.map(({ name }) => (
+            <li class="shrink-0">
+              <a
+                href={`#${categoryAnchor(name)}`}
+                class="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-accent px-4 text-sm font-semibold text-foreground hover:bg-accent/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    {
+      categories.map(({ name, dishes }) => (
+        <section id={categoryAnchor(name)} class={cn(sectionMargin, "mb-12 last:mb-0")}>
+          <CategoryTitle class="mb-6 break-words text-xl font-bold text-foreground md:text-2xl">{name}</CategoryTitle>
+          <div class="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+            {dishes.map((dish) => (
+              <DishCard dish={dish} level={page ? "h3" : "h4"} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</section>

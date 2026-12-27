@@ -1,0 +1,35 @@
+{
+  "language": "pt",
+  "name": "Mínimo",
+  "tagline": "Só o obrigatório",
+  "description": "Restaurante fictício com os dados mínimos.",
+  "hero": {
+    "headline": "Cozinha simples",
+    "subheadline": "Um cardápio mínimo para testar o site.",
+    "ctaPrimary": {
+      "label": "Ver o cardápio",
+      "href": "#menu"
+    }
+  },
+  "about": {
+    "title": "Quem somos",
+    "body": "Um restaurante pequeno com um cardápio curto."
+  },
+  "contact": {
+    "whatsapp": "5491155550100",
+    "email": "hola@minimo.example"
+  },
+  "menu": {
+    "categories": [
+      {
+        "name": "Pratos",
+        "dishes": [
+          {
+            "id": "plato-1",
+            "name": "Prato do dia"
+          }
+        ]
+      }
+    ]
+  }
+}

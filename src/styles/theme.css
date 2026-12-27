@@ -1,0 +1,49 @@
+@layer base {
+  :root {
+    /* ── Personalizá estas variables para cambiar la paleta de marca ── */
+    --background: 43 100% 99%;
+    --foreground: 215 28% 17%;
+
+    --primary: 8 74% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 144 46% 33%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 36 100% 93%;
+    --accent-foreground: 215 28% 17%;
+
+    --muted: 40 30% 95%;
+    --muted-foreground: 217 11% 40%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 17%;
+
+    --border: 38 33% 86%;
+    --input: 38 33% 86%;
+    --ring: 8 74% 45%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius: var(--radius);
+  --font-sans: "Nunito Sans Variable", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}

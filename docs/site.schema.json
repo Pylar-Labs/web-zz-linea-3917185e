@@ -1,0 +1,529 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "language": {
+      "description": "Idioma de la interfaz fija de la web (opcional): `es` (español), `en` (inglés) o `pt` (portugués de Brasil), escritos exactos. Por defecto `es`. Cambia el menú de navegación, los botones, el pie, las tarjetas de contacto, los `aria-label`, los mensajes de WhatsApp, los títulos neutros de sección y la etiqueta por defecto del botón de los platos. No traduce lo que escribe el cliente.",
+      "type": "string",
+      "enum": [
+        "es",
+        "en",
+        "pt"
+      ]
+    },
+    "plan": {
+      "description": "Plan de la web (opcional): `catalogo` (1 página; por defecto) o `negocio` (Negocio+: el menú en su propia página `/menu/` y una página libre `page`). `negocio` exige `page`; `page` exige `negocio`.",
+      "type": "string",
+      "enum": [
+        "catalogo",
+        "negocio"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre del negocio. Máximo 80 caracteres, una sola línea."
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Eslogan del negocio. Máximo 80 caracteres, una sola línea."
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripción del negocio (también para buscadores). Máximo 500 caracteres."
+    },
+    "hero": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "string",
+          "description": "Titular principal de la web. Máximo 80 caracteres, una sola línea."
+        },
+        "subheadline": {
+          "type": "string",
+          "description": "Subtítulo bajo el titular. Máximo 500 caracteres."
+        },
+        "ctaPrimary": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "description": "Texto del botón. Máximo 40 caracteres, una sola línea."
+            },
+            "href": {
+              "type": "string",
+              "description": "Destino del botón: URL completa http/https o ancla interna en minúsculas (por ejemplo #menu) a una sección que exista con estos datos."
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "additionalProperties": false,
+          "description": "Botón principal (obligatorio)."
+        },
+        "ctaSecondary": {
+          "description": "Botón secundario (opcional). Si se incluye, lleva etiqueta y destino.",
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "description": "Texto del botón. Máximo 40 caracteres, una sola línea."
+            },
+            "href": {
+              "type": "string",
+              "description": "Destino del botón: URL completa http/https o ancla interna en minúsculas (por ejemplo #menu) a una sección que exista con estos datos."
+            }
+          },
+          "required": [
+            "label",
+            "href"
+          ],
+          "additionalProperties": false
+        },
+        "image": {
+          "description": "Foto del hero (opcional). Sin foto se usa el fondo de acento.",
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL de la foto (http o https)."
+            },
+            "alt": {
+              "type": "string",
+              "description": "Texto alternativo de la foto. Máximo 120 caracteres, una sola línea. Obligatorio."
+            }
+          },
+          "required": [
+            "url",
+            "alt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "headline",
+        "subheadline",
+        "ctaPrimary"
+      ],
+      "additionalProperties": false,
+      "description": "Sección inicial de la web (obligatoria)."
+    },
+    "about": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Título de la sección \"Nosotros\". Máximo 80 caracteres."
+        },
+        "body": {
+          "type": "string",
+          "description": "Texto de la sección \"Nosotros\". Máximo 500 caracteres."
+        },
+        "highlights": {
+          "description": "Destacados breves (opcional): hasta 5, de 40 caracteres como máximo cada uno. Lista vacía equivale a ausente.",
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "image": {
+          "description": "Foto de la sección \"Nosotros\" (opcional). Sin foto, Nosotros es una sola columna de texto.",
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL de la foto (http o https)."
+            },
+            "alt": {
+              "type": "string",
+              "description": "Texto alternativo de la foto. Máximo 120 caracteres, una sola línea. Obligatorio."
+            }
+          },
+          "required": [
+            "url",
+            "alt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "title",
+        "body"
+      ],
+      "additionalProperties": false,
+      "description": "Sección \"Nosotros\" (obligatoria)."
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "whatsapp": {
+          "type": "string",
+          "description": "WhatsApp de contacto: solo dígitos con código de país (de 8 a 15), sin +, espacios ni guiones. Lo usan el botón flotante, el contacto y los botones de cada plato."
+        },
+        "email": {
+          "description": "Email de contacto. Formato válido, máximo 254 caracteres. Obligatorio si no hay teléfono.",
+          "type": "string"
+        },
+        "phone": {
+          "description": "Teléfono de contacto. De 8 a 15 dígitos; admite +, espacios, guiones y paréntesis; se muestra tal cual. Obligatorio si no hay email.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "whatsapp"
+      ],
+      "additionalProperties": false,
+      "description": "Datos de contacto (obligatorio): WhatsApp y al menos un email o un teléfono."
+    },
+    "social": {
+      "description": "Redes sociales (opcional). Solo Instagram y Facebook.",
+      "type": "object",
+      "properties": {
+        "instagram": {
+          "description": "URL de Instagram (opcional). http o https, hasta 2000 caracteres, sin usuario ni contraseña.",
+          "type": "string"
+        },
+        "facebook": {
+          "description": "URL de Facebook (opcional). http o https, hasta 2000 caracteres, sin usuario ni contraseña.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "menu": {
+      "type": "object",
+      "properties": {
+        "categories": {
+          "minItems": 1,
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Nombre de la categoría. Máximo 40 caracteres, una sola línea. No se repite (sin distinguir mayúsculas, tildes ni espacios sobrantes) y su ancla (minúsculas, sin acentos, con guiones) no puede quedar vacía, repetirse ni coincidir con una sección fija (inicio, nosotros, menu, galeria, ubicacion, contacto)."
+              },
+              "dishes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Identificador único del plato en todo el menú: solo minúsculas, números y guiones, de 1 a 60 caracteres."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Nombre del plato. Máximo 80 caracteres, una sola línea."
+                    },
+                    "description": {
+                      "description": "Descripción del plato (opcional). Máximo 160 caracteres, una sola línea.",
+                      "type": "string"
+                    },
+                    "price": {
+                      "description": "Precio (opcional): número mayor que 0, hasta 2 decimales, máximo 99.999.999,99. Se muestra con el formato estándar de la moneda del menú (`menu.currency`, por defecto ARS) y del idioma de la web. En CLP y COP no admite decimales.",
+                      "type": "number"
+                    },
+                    "image": {
+                      "description": "Foto del plato (opcional).",
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string",
+                          "description": "URL de la foto (http o https)."
+                        },
+                        "alt": {
+                          "type": "string",
+                          "description": "Texto alternativo de la foto. Máximo 120 caracteres, una sola línea. Obligatorio."
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "alt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "featured": {
+                      "description": "Plato destacado (opcional). Con el plan `negocio` aparece en el adelanto de la página principal; hasta 4 en todo el menú. Con `catalogo` se admite y no cambia nada.",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ],
+                  "additionalProperties": false
+                },
+                "description": "Platos de la categoría, en el orden en que se muestran. Al menos uno; hasta 120 platos en total en todo el menú."
+              }
+            },
+            "required": [
+              "name",
+              "dishes"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Categorías del menú, en el orden en que se muestran: de 1 a 12."
+        },
+        "buttonMode": {
+          "description": "Modo del botón de los platos, global al menú (opcional): `reservar`, `pedir` o `consultar`, escritos exactos. Por defecto `consultar`. Cambia la etiqueta del botón y el mensaje de WhatsApp.",
+          "type": "string",
+          "enum": [
+            "reservar",
+            "pedir",
+            "consultar"
+          ]
+        },
+        "ctaLabel": {
+          "description": "Etiqueta propia del botón de los platos (opcional). Máximo 40 caracteres, una sola línea. Sin etiqueta se usa la del modo, según el idioma. Por defecto: reservar: \"Reservar por WhatsApp\" (es), \"Book on WhatsApp\" (en), \"Reservar pelo WhatsApp\" (pt); pedir: \"Pedir por WhatsApp\" (es), \"Order on WhatsApp\" (en), \"Pedir pelo WhatsApp\" (pt); consultar: \"Consultar por WhatsApp\" (es), \"Ask on WhatsApp\" (en), \"Consultar pelo WhatsApp\" (pt).",
+          "type": "string"
+        },
+        "currency": {
+          "description": "Moneda de los precios del menú (opcional): ARS, USD, EUR, BRL, MXN, CLP, COP, PEN o UYU, escritas exactas. Por defecto ARS. CLP y COP no usan decimales.",
+          "type": "string",
+          "enum": [
+            "ARS",
+            "USD",
+            "EUR",
+            "BRL",
+            "MXN",
+            "CLP",
+            "COP",
+            "PEN",
+            "UYU"
+          ]
+        }
+      },
+      "required": [
+        "categories"
+      ],
+      "additionalProperties": false,
+      "description": "Menú del restaurante (obligatorio): categorías con sus platos, modo del botón y moneda."
+    },
+    "schedule": {
+      "description": "Horarios (opcional): hasta 7 filas de texto libre; se admiten filas repetidas. Lista vacía equivale a ausente.",
+      "maxItems": 7,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "day": {
+            "type": "string",
+            "description": "Etiqueta del día o rango de días, texto libre (por ejemplo \"Lunes a viernes\"). Máximo 40 caracteres, una sola línea."
+          },
+          "hours": {
+            "type": "string",
+            "description": "Horas de esa fila, texto libre (por ejemplo \"12:00 a 23:00\" o \"Cerrado\"). Máximo 80 caracteres, una sola línea."
+          }
+        },
+        "required": [
+          "day",
+          "hours"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "location": {
+      "description": "Ubicación (opcional): dirección obligatoria, mapa embebido y enlace «Cómo llegar» opcionales. Junto con los horarios forma la sección «Ubicación y horarios» (#ubicacion), que existe si hay al menos uno de los dos.",
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "Dirección del local. Máximo 150 caracteres, una sola línea. Obligatoria si hay ubicación."
+        },
+        "mapEmbedUrl": {
+          "description": "URL del mapa embebido (opcional). Debe ser https completa, sin espacios ni credenciales; no se restringe el dominio.",
+          "type": "string"
+        },
+        "directionsUrl": {
+          "description": "URL de «Cómo llegar» (opcional). http o https completa. Sin ella el enlace es una búsqueda de Google Maps con la dirección.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "address"
+      ],
+      "additionalProperties": false
+    },
+    "gallery": {
+      "description": "Galería de fotos (opcional): hasta 12, cada una con texto alternativo. Lista vacía equivale a ausente: sin sección #galeria.",
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL de la foto (http o https)."
+          },
+          "alt": {
+            "type": "string",
+            "description": "Texto alternativo de la foto. Máximo 120 caracteres, una sola línea. Obligatorio."
+          }
+        },
+        "required": [
+          "url",
+          "alt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "page": {
+      "description": "Página libre (opcional, solo con `plan: \"negocio\"`): `slug`, `title` y de 1 a 6 bloques con título, texto y foto opcional.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Ruta de la página libre (`/<slug>/`): minúsculas, números y guiones simples (por ejemplo `nuestra-historia`). Máximo 60 caracteres. No puede ser `menu`, `404` ni `index`."
+        },
+        "title": {
+          "type": "string",
+          "description": "Título de la página libre (también el del enlace de la cabecera). Máximo 80 caracteres, una sola línea."
+        },
+        "blocks": {
+          "minItems": 1,
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "Título del bloque. Máximo 80 caracteres, una sola línea."
+              },
+              "text": {
+                "type": "string",
+                "description": "Texto del bloque. Máximo 500 caracteres."
+              },
+              "image": {
+                "description": "Foto del bloque (opcional).",
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "description": "URL de la foto (http o https)."
+                  },
+                  "alt": {
+                    "type": "string",
+                    "description": "Texto alternativo de la foto. Máximo 120 caracteres, una sola línea. Obligatorio."
+                  }
+                },
+                "required": [
+                  "url",
+                  "alt"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "title",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          "description": "Bloques de la página, en el orden en que se muestran: de 1 a 6."
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "blocks"
+      ],
+      "additionalProperties": false
+    },
+    "sections": {
+      "description": "Títulos y subtítulos de las secciones de menú, galería, ubicación y contacto (opcional). Sin título cada sección muestra uno neutro; sin subtítulo no se muestra ninguno.",
+      "type": "object",
+      "properties": {
+        "menu": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "description": "Título de la sección de menú (opcional). Máximo 80 caracteres, una sola línea. Por defecto, según el idioma: \"Menú\" (es), \"Menu\" (en), \"Cardápio\" (pt).",
+              "type": "string"
+            },
+            "subtitle": {
+              "description": "Subtítulo de la sección de menú (opcional). Máximo 200 caracteres, una sola línea. Sin subtítulo no se muestra ninguno.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Título y subtítulo de la sección de menú (opcional). Si la sección no se muestra, no tiene efecto."
+        },
+        "gallery": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "description": "Título de la sección de galería (opcional). Máximo 80 caracteres, una sola línea. Por defecto, según el idioma: \"Galería\" (es), \"Gallery\" (en), \"Galeria\" (pt).",
+              "type": "string"
+            },
+            "subtitle": {
+              "description": "Subtítulo de la sección de galería (opcional). Máximo 200 caracteres, una sola línea. Sin subtítulo no se muestra ninguno.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Título y subtítulo de la sección de galería (opcional). Si la sección no se muestra, no tiene efecto."
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "description": "Título de la sección de ubicación y horarios (opcional). Máximo 80 caracteres, una sola línea. Por defecto, según el idioma: \"Ubicación y horarios\" (es), \"Location & hours\" (en), \"Localização e horários\" (pt).",
+              "type": "string"
+            },
+            "subtitle": {
+              "description": "Subtítulo de la sección de ubicación y horarios (opcional). Máximo 200 caracteres, una sola línea. Sin subtítulo no se muestra ninguno.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Título y subtítulo de la sección de ubicación y horarios (opcional). Si la sección no se muestra, no tiene efecto."
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "description": "Título de la sección de contacto (opcional). Máximo 80 caracteres, una sola línea. Por defecto, según el idioma: \"Contacto\" (es), \"Contact\" (en), \"Contato\" (pt).",
+              "type": "string"
+            },
+            "subtitle": {
+              "description": "Subtítulo de la sección de contacto (opcional). Máximo 200 caracteres, una sola línea. Sin subtítulo no se muestra ninguno.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Título y subtítulo de la sección de contacto (opcional). Si la sección no se muestra, no tiene efecto."
+        }
+      },
+      "additionalProperties": false
+    },
+    "analytics": {
+      "description": "Medición de visitas (opcional). Con algún identificador, la web muestra un aviso de cookies y solo carga la medición si el visitante acepta. Vacío equivale a ausente.",
+      "type": "object",
+      "properties": {
+        "ga4Id": {
+          "description": "ID de medición de Google Analytics 4 (opcional): `G-` y de 4 a 20 letras mayúsculas o números.",
+          "type": "string"
+        },
+        "metaPixelId": {
+          "description": "ID del Meta Pixel (opcional): de 5 a 20 dígitos.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "name",
+    "tagline",
+    "description",
+    "hero",
+    "about",
+    "contact",
+    "menu"
+  ],
+  "additionalProperties": false
+}

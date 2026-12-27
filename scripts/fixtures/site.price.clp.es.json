@@ -1,0 +1,50 @@
+{
+  "language": "es",
+  "name": "Cocina Aurora",
+  "tagline": "Comida sencilla, hecha cada día",
+  "description": "Restaurante ficticio con platos a la parrilla y postres caseros en un salón tranquilo.",
+  "hero": {
+    "headline": "Comida sencilla, hecha cada día",
+    "subheadline": "Platos a la parrilla, postres caseros y una carta que cambia con la temporada.",
+    "ctaPrimary": {
+      "label": "Ver la carta",
+      "href": "#menu"
+    }
+  },
+  "about": {
+    "title": "Nuestra cocina",
+    "body": "Cocinamos con ingredientes locales y preparamos todo el mismo día."
+  },
+  "contact": {
+    "whatsapp": "5491112345678",
+    "email": "hola@cocinaaurora.example"
+  },
+  "menu": {
+    "currency": "CLP",
+    "categories": [
+      {
+        "name": "Precios",
+        "dishes": [
+          {
+            "id": "p1",
+            "name": "Plato de precio mínimo",
+            "description": "Plato de ejemplo para comprobar el formato del precio.",
+            "price": 1
+          },
+          {
+            "id": "p2",
+            "name": "Plato de precio típico",
+            "description": "Plato de ejemplo para comprobar el formato del precio.",
+            "price": 1800
+          },
+          {
+            "id": "p3",
+            "name": "Plato de precio máximo",
+            "description": "Plato de ejemplo para comprobar el formato del precio.",
+            "price": 99999999
+          }
+        ]
+      }
+    ]
+  }
+}
